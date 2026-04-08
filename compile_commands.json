@@ -1,0 +1,22 @@
+[
+ {
+  "directory": "/home/mabenois/Documents/C/RAYLIB/rayBest",
+  "arguments": [
+   "gcc",
+   "src/main.c",
+   "src/intMap.c",
+   "src/utils.c",
+   "-Iinclude",
+   "lib/libraylib.a",
+   "-lGL",
+   "-lm",
+   "-lpthread",
+   "-ldl",
+   "-lrt",
+   "-lX11",
+   "-o",
+   "raycaster_by_namek"
+  ],
+  "file": "src/utils.c"
+ }
+]
