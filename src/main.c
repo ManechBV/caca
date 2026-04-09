@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <math.h>
 
-#define OUT_W 160
-#define OUT_H 90
+#define OUT_W 750
+#define OUT_H 600
 #define MAX_ITERATIONS 32
 
 #include "utils.h"
@@ -203,7 +203,10 @@ void    raycast_to_img(t_intMap *m, t_player *p, Image *img)
                 (p->x * 30) + (dir_x * ray_length * 30),
                 (p->y * 30) + (dir_y * ray_length * 30), RED);
 
-        double height = (p->plane_dist * (img->height / 2)) / ray_length;
+        double  diff_ang = atan2(p->dir_x, p->dir_y) - dir;
+        ray_length *= cos(diff_ang);
+
+        double  height = (p->plane_dist * (img->height / 2)) / ray_length;
         for (int y = 0; y < img->height; y++)
         {
             Color   col = WHITE;
@@ -303,9 +306,10 @@ int main(void)
 
         BeginDrawing();
             ClearBackground(GRAY);
-            DrawTextureEx(render_texture, (Vector2){500, 0}, 0.0, 4.5, WHITE);
+            DrawTextureEx(render_texture, (Vector2){500, 0}, 0.0, 1.0, WHITE);
             draw_intMap(Map, 30.0);
             draw_player(Player, 30.0);
+            DrawText(TextFormat("CURRENT FPS: %i", GetFPS()), 0, 0, 20, GREEN);
         EndDrawing();
     }
 
